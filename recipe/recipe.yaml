@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: fixedint
+  version: "0.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/f/fixedint/fixedint-${{ version }}.tar.gz
+  sha256: aeea0c7a3a54e5371ed632f9a97719316699f64f863ffce4414ef0f925255d17
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - fixedint
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: simple fixed-width integers
+  license: PSF-2.0
+  license_file: LICENSE
+  homepage: https://github.com/nneonneo/fixedint
+
+extra:
+  recipe-maintainers:
+    - rxm7706
